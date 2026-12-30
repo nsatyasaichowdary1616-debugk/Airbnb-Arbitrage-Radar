@@ -1,0 +1,9 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    dim_month[MonthKey], dim_month[Month],
+    "Area rows", COUNTROWS(fact_seasonality),
+    "Booked rate", [Booked ADR],
+    "Occupancy pct", ROUND(100 * [Calendar occupancy], 2),
+    "Gross per home", [Gross per home month]
+)
+ORDER BY dim_month[MonthKey] ASC

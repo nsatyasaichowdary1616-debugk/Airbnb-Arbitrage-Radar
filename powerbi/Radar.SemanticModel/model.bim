@@ -1,0 +1,1361 @@
+{
+  "name": "RadarDemo",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "dim_locality",
+        "columns": [
+          {
+            "name": "Locality_ID",
+            "dataType": "int64",
+            "sourceColumn": "[Locality_ID]",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Locality",
+            "dataType": "string",
+            "sourceColumn": "[Locality]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Competition_Density",
+            "dataType": "int64",
+            "sourceColumn": "[Competition_Density]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Locality_Median_ADR_INR",
+            "dataType": "double",
+            "sourceColumn": "[Locality_Median_ADR_INR]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "ADR_Sample_N",
+            "dataType": "int64",
+            "sourceColumn": "[ADR_Sample_N]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Rent_Observations",
+            "dataType": "int64",
+            "sourceColumn": "[Rent_Observations]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "All_BHK_Median_Rent_INR",
+            "dataType": "int64",
+            "sourceColumn": "[All_BHK_Median_Rent_INR]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "lat",
+            "dataType": "double",
+            "sourceColumn": "[lat]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "lon",
+            "dataType": "double",
+            "sourceColumn": "[lon]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Tier",
+            "dataType": "string",
+            "sourceColumn": "[Tier]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_locality",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "DATATABLE(",
+                "    \"Locality_ID\", INTEGER,",
+                "    \"Locality\", STRING,",
+                "    \"Competition_Density\", INTEGER,",
+                "    \"Locality_Median_ADR_INR\", DOUBLE,",
+                "    \"ADR_Sample_N\", INTEGER,",
+                "    \"Rent_Observations\", INTEGER,",
+                "    \"All_BHK_Median_Rent_INR\", INTEGER,",
+                "    \"lat\", DOUBLE,",
+                "    \"lon\", DOUBLE,",
+                "    \"Tier\", STRING,",
+                "  {",
+                "    {1, \"Kondapur\", 8, 3079.0, 8, 60, 18000, 17.46, 78.36, \"Medium\"},",
+                "    {2, \"Madhapur\", 4, 3464.5, 4, 60, 20500, 17.45, 78.39, \"Low\"},",
+                "    {3, \"Gachibowli\", 11, 3794, 11, 60, 23000, 17.44, 78.35, \"High\"},",
+                "    {4, \"Banjara Hills\", 6, 3979.0, 6, 60, 25500, 17.42, 78.44, \"Medium\"},",
+                "    {5, \"Jubilee Hills\", 5, 3993, 5, 60, 28000, 17.43, 78.41, \"Medium\"}",
+                "  }",
+                ")"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_listings",
+        "columns": [
+          {
+            "name": "Listing_ID",
+            "dataType": "string",
+            "sourceColumn": "[Listing_ID]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Locality_ID",
+            "dataType": "int64",
+            "sourceColumn": "[Locality_ID]",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Property_Type",
+            "dataType": "string",
+            "sourceColumn": "[Property_Type]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Bedrooms",
+            "dataType": "int64",
+            "sourceColumn": "[Bedrooms]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Superhost",
+            "dataType": "boolean",
+            "sourceColumn": "[Superhost]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Rating",
+            "dataType": "double",
+            "sourceColumn": "[Rating]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Reviews",
+            "dataType": "int64",
+            "sourceColumn": "[Reviews]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Geo_Confidence",
+            "dataType": "string",
+            "sourceColumn": "[Geo_Confidence]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Review_Required",
+            "dataType": "boolean",
+            "sourceColumn": "[Review_Required]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Reserved_Nights",
+            "dataType": "int64",
+            "sourceColumn": "[Reserved_Nights]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Blocked_Nights",
+            "dataType": "int64",
+            "sourceColumn": "[Blocked_Nights]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Sellable_Nights",
+            "dataType": "int64",
+            "sourceColumn": "[Sellable_Nights]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "ADR_INR",
+            "dataType": "double",
+            "sourceColumn": "[ADR_INR]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Occupancy_Pct",
+            "dataType": "double",
+            "sourceColumn": "[Occupancy_Pct]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "RevPAN_INR",
+            "dataType": "double",
+            "sourceColumn": "[RevPAN_INR]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Monthly_Gross_Revenue_INR",
+            "dataType": "double",
+            "sourceColumn": "[Monthly_Gross_Revenue_INR]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Monthly_Rent_INR",
+            "dataType": "int64",
+            "sourceColumn": "[Monthly_Rent_INR]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Rent_Match",
+            "dataType": "string",
+            "sourceColumn": "[Rent_Match]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Rent_Sample_N",
+            "dataType": "int64",
+            "sourceColumn": "[Rent_Sample_N]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Est_Monthly_Expenses_INR",
+            "dataType": "double",
+            "sourceColumn": "[Est_Monthly_Expenses_INR]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Est_Net_Arbitrage_Profit_INR",
+            "dataType": "double",
+            "sourceColumn": "[Est_Net_Arbitrage_Profit_INR]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Break_Even_Occupancy_Pct",
+            "dataType": "double",
+            "sourceColumn": "[Break_Even_Occupancy_Pct]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Lease_Yield_Pct",
+            "dataType": "double",
+            "sourceColumn": "[Lease_Yield_Pct]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Price_to_Benchmark_Ratio",
+            "dataType": "double",
+            "sourceColumn": "[Price_to_Benchmark_Ratio]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Price_Tag",
+            "dataType": "string",
+            "sourceColumn": "[Price_Tag]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Arbitrage_Opportunity_Score",
+            "dataType": "double",
+            "sourceColumn": "[Arbitrage_Opportunity_Score]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "History_Revenue_INR",
+            "dataType": "int64",
+            "sourceColumn": "[History_Revenue_INR]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Revenue_Check",
+            "dataType": "string",
+            "sourceColumn": "[Revenue_Check]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_listings",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "SELECTCOLUMNS(",
+                "DATATABLE(",
+                "    \"Raw0\", STRING,",
+                "    \"Raw1\", INTEGER,",
+                "    \"Raw2\", STRING,",
+                "    \"Raw3\", INTEGER,",
+                "    \"Raw4\", INTEGER,",
+                "    \"Raw5\", DOUBLE,",
+                "    \"Raw6\", INTEGER,",
+                "    \"Raw7\", STRING,",
+                "    \"Raw8\", INTEGER,",
+                "    \"Raw9\", INTEGER,",
+                "    \"Raw10\", INTEGER,",
+                "    \"Raw11\", INTEGER,",
+                "    \"Raw12\", DOUBLE,",
+                "    \"Raw13\", DOUBLE,",
+                "    \"Raw14\", DOUBLE,",
+                "    \"Raw15\", DOUBLE,",
+                "    \"Raw16\", INTEGER,",
+                "    \"Raw17\", STRING,",
+                "    \"Raw18\", INTEGER,",
+                "    \"Raw19\", DOUBLE,",
+                "    \"Raw20\", DOUBLE,",
+                "    \"Raw21\", DOUBLE,",
+                "    \"Raw22\", DOUBLE,",
+                "    \"Raw23\", DOUBLE,",
+                "    \"Raw24\", STRING,",
+                "    \"Raw25\", DOUBLE,",
+                "    \"Raw26\", INTEGER,",
+                "    \"Raw27\", STRING,",
+                "  {",
+                "    {\"DEMO-100\", 1, \"Entire condo\", 1, 1, 4.2, 8, \"Review\", 1, 104, 0, 365, 2050, 28.493151, 584.109589, 17766.666667, 13500, \"Locality + BHK\", 20, 3731.0, 535.666667, 27.405719, 3.967901, 0.665801, \"Underpriced\", 34.968302, 213200, \"Within INR 100\"},",
+                "    {\"DEMO-101\", 1, \"Entire rental unit\", 2, 0, 4.3, 15, \"Higher agreement\", 0, 164, 0, 365, 2793, 44.931507, 1254.936986, 38171.0, 18000, \"Locality + BHK\", 20, 8015.91, 12155.09, 26.820252, 67.528278, 0.907113, \"Fair\", 58.230068, 458052, \"Within INR 100\"},",
+                "    {\"DEMO-102\", 1, \"Entire condo\", 3, 1, 4.4, 22, \"Higher agreement\", 0, 68, 0, 365, 3536, 18.630137, 658.761644, 20037.333333, 22500, \"Locality + BHK\", 20, 4207.84, -6670.506667, 26.480827, -29.646696, 1.148425, \"Overpriced\", 20.123091, 240448, \"Within INR 100\"},",
+                "    {\"DEMO-103\", 1, \"Entire rental unit\", 1, 0, 4.5, 29, \"Higher agreement\", 0, 128, 0, 365, 4279, 35.068493, 1500.580822, 45642.666667, 13500, \"Locality + BHK\", 20, 9584.96, 22557.706667, 13.129639, 167.094123, 1.389737, \"Overpriced\", 65.348373, 547712, \"Within INR 100\"},",
+                "    {\"DEMO-104\", 1, \"Entire condo\", 2, 1, 4.6, 36, \"Higher agreement\", 0, 188, 0, 365, 2622, 51.506849, 1350.509589, 41078.0, 18000, \"Locality + BHK\", 20, 8626.38, 14451.62, 28.569399, 80.286778, 0.851575, \"Underpriced\", 63.269694, 492936, \"Within INR 100\"},",
+                "    {\"DEMO-105\", 1, \"Entire rental unit\", 3, 0, 4.7, 43, \"Higher agreement\", 0, 92, 0, 365, 3365, 25.205479, 848.164384, 25798.333333, 22500, \"Locality + BHK\", 20, 5417.65, -2119.316667, 27.82651, -9.419185, 1.092887, \"Fair\", 28.831775, 309580, \"Within INR 100\"},",
+                "    {\"DEMO-106\", 1, \"Entire condo\", 1, 1, 4.8, 50, \"Higher agreement\", 0, 152, 0, 365, 4108, 41.643836, 1710.728767, 52034.666667, 13500, \"Locality + BHK\", 20, 10927.28, 27607.386667, 13.676174, 204.49916, 1.334199, \"Overpriced\", 68.229312, 624416, \"Within INR 100\"},",
+                "    {\"DEMO-107\", 1, \"Entire rental unit\", 2, 0, 4.2, 57, \"Higher agreement\", 0, 212, 0, 365, 2451, 58.082192, 1423.594521, 43301.0, 18000, \"Locality + BHK\", 20, 9093.21, 16207.79, 30.562613, 90.043278, 0.796038, \"Underpriced\", 67.512084, 519612, \"Within INR 100\"},",
+                "    {\"DEMO-200\", 2, \"Entire condo\", 1, 1, 4.2, 8, \"Review\", 1, 140, 0, 365, 2350, 38.356164, 901.369863, 27416.666667, 16000, \"Locality + BHK\", 20, 5757.5, 5659.166667, 28.33436, 35.369792, 0.678309, \"Underpriced\", 52.273564, 329000, \"Within INR 100\"},",
+                "    {\"DEMO-201\", 2, \"Entire rental unit\", 2, 0, 4.3, 15, \"Higher agreement\", 0, 200, 0, 365, 3093, 54.794521, 1694.794521, 51550.0, 20500, \"Locality + BHK\", 20, 10825.5, 20224.5, 27.582602, 98.656098, 0.89277, \"Underpriced\", 72.928036, 618600, \"Within INR 100\"},",
+                "    {\"DEMO-202\", 2, \"Entire condo\", 3, 1, 4.4, 22, \"Higher agreement\", 0, 104, 0, 365, 3836, 28.493151, 1092.99726, 33245.333333, 25000, \"Locality + BHK\", 20, 6981.52, 1263.813333, 27.122062, 5.055253, 1.10723, \"Overpriced\", 39.79965, 398944, \"Within INR 100\"},",
+                "    {\"DEMO-203\", 2, \"Entire rental unit\", 1, 0, 4.5, 29, \"Higher agreement\", 0, 164, 0, 365, 4579, 44.931507, 2057.413699, 62579.666667, 16000, \"Locality + BHK\", 20, 13141.73, 33437.936667, 14.541548, 208.987104, 1.321691, \"Overpriced\", 73.754266, 750956, \"Within INR 100\"},",
+                "    {\"DEMO-300\", 3, \"Entire condo\", 1, 1, 4.2, 8, \"Review\", 1, 176, 0, 365, 2650, 48.219178, 1277.808219, 38866.666667, 18500, \"Locality + BHK\", 20, 8162.0, 12204.666667, 29.052743, 65.971171, 0.698471, \"Underpriced\", 56.611051, 466400, \"Within INR 100\"},",
+                "    {\"DEMO-301\", 3, \"Entire rental unit\", 2, 0, 4.3, 15, \"Higher agreement\", 0, 80, 0, 365, 3393, 21.917808, 743.671233, 22620.0, 23000, \"Locality + BHK\", 20, 4750.2, -5130.2, 28.210142, -22.305217, 0.894307, \"Underpriced\", 20.171929, 271440, \"Within INR 100\"},",
+                "    {\"DEMO-302\", 3, \"Entire condo\", 3, 1, 4.4, 22, \"Higher agreement\", 0, 140, 0, 365, 4136, 38.356164, 1586.410959, 48253.333333, 27500, \"Locality + BHK\", 20, 10133.2, 10620.133333, 27.670274, 38.618667, 1.090142, \"Fair\", 46.517396, 579040, \"Within INR 100\"},",
+                "    {\"DEMO-303\", 3, \"Entire rental unit\", 1, 0, 4.5, 29, \"Higher agreement\", 0, 200, 0, 365, 4879, 54.794521, 2673.424658, 81316.666667, 18500, \"Locality + BHK\", 20, 17076.5, 45740.166667, 15.779826, 247.244144, 1.285978, \"Overpriced\", 70.750715, 975800, \"Within INR 100\"},",
+                "    {\"DEMO-304\", 3, \"Entire condo\", 2, 1, 4.6, 36, \"Higher agreement\", 0, 104, 0, 365, 3222, 28.493151, 918.049315, 27924.0, 23000, \"Locality + BHK\", 20, 5864.04, -940.04, 29.707328, -4.08713, 0.849236, \"Underpriced\", 29.741092, 335088, \"Within INR 100\"},",
+                "    {\"DEMO-305\", 3, \"Entire rental unit\", 3, 0, 4.7, 43, \"Higher agreement\", 0, 164, 0, 365, 3965, 44.931507, 1781.534247, 54188.333333, 27500, \"Locality + BHK\", 20, 11379.55, 15308.783333, 28.86362, 55.668303, 1.045071, \"Fair\", 53.034172, 650260, \"Within INR 100\"},",
+                "    {\"DEMO-306\", 3, \"Entire condo\", 1, 1, 4.8, 50, \"Higher agreement\", 0, 68, 0, 365, 4708, 18.630137, 877.106849, 26678.666667, 18500, \"Locality + BHK\", 20, 5602.52, 2576.146667, 16.352967, 13.925117, 1.240907, \"Overpriced\", 33.189988, 320144, \"Within INR 100\"},",
+                "    {\"DEMO-307\", 3, \"Entire rental unit\", 2, 0, 4.2, 57, \"Higher agreement\", 0, 128, 0, 365, 3051, 35.068493, 1069.939726, 32544.0, 23000, \"Locality + BHK\", 20, 6834.24, 2709.76, 31.37234, 11.781565, 0.804164, \"Underpriced\", 37.413934, 390528, \"Within INR 100\"},",
+                "    {\"DEMO-308\", 3, \"Entire condo\", 3, 1, 4.3, 64, \"Higher agreement\", 0, 188, 0, 365, 3794, 51.506849, 1954.169863, 59439.333333, 27500, \"Locality + BHK\", 20, 12482.26, 19457.073333, 30.164537, 70.752994, 1.0, \"Fair\", 58.767414, 713272, \"Within INR 100\"},",
+                "    {\"DEMO-309\", 3, \"Entire rental unit\", 1, 0, 4.4, 71, \"Higher agreement\", 0, 92, 0, 365, 4537, 25.205479, 1143.572603, 34783.666667, 18500, \"Locality + BHK\", 20, 7304.57, 8979.096667, 16.969312, 48.535658, 1.195836, \"Overpriced\", 45.258913, 417404, \"Within INR 100\"},",
+                "    {\"DEMO-310\", 3, \"Entire condo\", 2, 1, 4.5, 78, \"Higher agreement\", 0, 152, 0, 365, 2880, 41.643836, 1199.342466, 36480.0, 23000, \"Locality + BHK\", 20, 7660.8, 5819.2, 33.235073, 25.30087, 0.759093, \"Underpriced\", 43.658741, 437760, \"Within INR 100\"},",
+                "    {\"DEMO-400\", 4, \"Entire condo\", 1, 1, 4.2, 8, \"Review\", 1, 212, 0, 365, 2950, 58.082192, 1713.424658, 52116.666667, 21000, \"Locality + BHK\", 20, 10944.5, 20172.166667, 29.625014, 96.057937, 0.741392, \"Underpriced\", 71.105688, 625400, \"Within INR 100\"},",
+                "    {\"DEMO-401\", 4, \"Entire rental unit\", 2, 0, 4.3, 15, \"Higher agreement\", 0, 116, 0, 365, 3693, 31.780822, 1173.665753, 35699.0, 25500, \"Locality + BHK\", 20, 7496.79, 2702.21, 28.735725, 10.596902, 0.928123, \"Fair\", 40.475506, 428388, \"Within INR 100\"},",
+                "    {\"DEMO-402\", 4, \"Entire condo\", 3, 1, 4.4, 22, \"Higher agreement\", 0, 176, 0, 365, 4436, 48.219178, 2139.00274, 65061.333333, 30000, \"Locality + BHK\", 20, 13662.88, 21398.453333, 28.144336, 71.328178, 1.114853, \"Overpriced\", 62.365045, 780736, \"Within INR 100\"},",
+                "    {\"DEMO-403\", 4, \"Entire rental unit\", 1, 0, 4.5, 29, \"Higher agreement\", 0, 80, 0, 365, 5179, 21.917808, 1135.123288, 34526.666667, 21000, \"Locality + BHK\", 20, 7250.6, 6276.066667, 16.874646, 29.886032, 1.301583, \"Overpriced\", 43.544204, 414320, \"Within INR 100\"},",
+                "    {\"DEMO-404\", 4, \"Entire condo\", 2, 1, 4.6, 36, \"Higher agreement\", 0, 140, 0, 365, 3522, 38.356164, 1350.90411, 41090.0, 25500, \"Locality + BHK\", 20, 8628.9, 6961.1, 30.130901, 27.298431, 0.885147, \"Underpriced\", 47.713795, 493080, \"Within INR 100\"},",
+                "    {\"DEMO-405\", 4, \"Entire rental unit\", 3, 0, 4.7, 43, \"Higher agreement\", 0, 200, 0, 365, 4265, 54.794521, 2336.986301, 71083.333333, 30000, \"Locality + BHK\", 20, 14927.5, 26155.833333, 29.272749, 87.186111, 1.071877, \"Fair\", 68.089374, 853000, \"Within INR 100\"},",
+                "    {\"DEMO-500\", 5, \"Entire condo\", 1, 1, 4.2, 8, \"Review\", 1, 92, 0, 365, 3250, 25.205479, 819.178082, 24916.666667, 23500, \"Locality + BHK\", 20, 5232.5, -3815.833333, 30.091635, -16.237589, 0.813924, \"Underpriced\", 29.197026, 299000, \"Within INR 100\"},",
+                "    {\"DEMO-501\", 5, \"Entire rental unit\", 2, 0, 4.3, 15, \"Higher agreement\", 0, 152, 0, 365, 3993, 41.643836, 1662.838356, 50578.0, 28000, \"Locality + BHK\", 20, 10621.38, 11956.62, 29.182333, 42.702214, 1.0, \"Fair\", 54.181584, 606936, \"Within INR 100\"},",
+                "    {\"DEMO-502\", 5, \"Entire condo\", 3, 1, 4.4, 22, \"Higher agreement\", 0, 212, 0, 365, 4736, 58.082192, 2750.772603, 83669.333333, 32500, \"Locality + BHK\", 20, 17570.56, 33598.773333, 28.55834, 103.380841, 1.186076, \"Overpriced\", 73.269367, 1004032, \"Within INR 100\"},",
+                "    {\"DEMO-503\", 5, \"Entire rental unit\", 1, 0, 4.5, 29, \"Higher agreement\", 0, 116, 0, 365, 5479, 31.780822, 1741.271233, 52963.666667, 23500, \"Locality + BHK\", 20, 11122.37, 18341.296667, 17.849574, 78.048071, 1.372151, \"Overpriced\", 60.155705, 635564, \"Within INR 100\"},",
+                "    {\"DEMO-504\", 5, \"Entire condo\", 2, 1, 4.6, 36, \"Higher agreement\", 0, 176, 0, 365, 3822, 48.219178, 1842.936986, 56056.0, 28000, \"Locality + BHK\", 20, 11771.76, 16284.24, 30.487979, 58.158, 0.957175, \"Fair\", 60.211446, 672672, \"Within INR 100\"}",
+                "  }",
+                "),",
+                "    \"Listing_ID\", [Raw0],",
+                "    \"Locality_ID\", [Raw1],",
+                "    \"Property_Type\", [Raw2],",
+                "    \"Bedrooms\", [Raw3],",
+                "    \"Superhost\", [Raw4] = 1,",
+                "    \"Rating\", [Raw5],",
+                "    \"Reviews\", [Raw6],",
+                "    \"Geo_Confidence\", [Raw7],",
+                "    \"Review_Required\", [Raw8] = 1,",
+                "    \"Reserved_Nights\", [Raw9],",
+                "    \"Blocked_Nights\", [Raw10],",
+                "    \"Sellable_Nights\", [Raw11],",
+                "    \"ADR_INR\", [Raw12],",
+                "    \"Occupancy_Pct\", [Raw13],",
+                "    \"RevPAN_INR\", [Raw14],",
+                "    \"Monthly_Gross_Revenue_INR\", [Raw15],",
+                "    \"Monthly_Rent_INR\", [Raw16],",
+                "    \"Rent_Match\", [Raw17],",
+                "    \"Rent_Sample_N\", [Raw18],",
+                "    \"Est_Monthly_Expenses_INR\", [Raw19],",
+                "    \"Est_Net_Arbitrage_Profit_INR\", [Raw20],",
+                "    \"Break_Even_Occupancy_Pct\", [Raw21],",
+                "    \"Lease_Yield_Pct\", [Raw22],",
+                "    \"Price_to_Benchmark_Ratio\", [Raw23],",
+                "    \"Price_Tag\", [Raw24],",
+                "    \"Arbitrage_Opportunity_Score\", [Raw25],",
+                "    \"History_Revenue_INR\", [Raw26],",
+                "    \"Revenue_Check\", [Raw27]",
+                ")"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Homes",
+            "expression": "COUNTROWS(fact_listings)",
+            "displayFolder": "Snapshot",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Matched homes",
+            "expression": "COALESCE(COUNT(fact_listings[Monthly_Rent_INR]), 0)",
+            "displayFolder": "Snapshot",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Median ADR",
+            "expression": "MEDIAN(fact_listings[ADR_INR])",
+            "displayFolder": "Snapshot",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          },
+          {
+            "name": "Median occupancy",
+            "expression": "MEDIAN(fact_listings[Occupancy_Pct]) / 100",
+            "displayFolder": "Snapshot",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Median RevPAN",
+            "expression": "MEDIAN(fact_listings[RevPAN_INR])",
+            "displayFolder": "Snapshot",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          },
+          {
+            "name": "Median gross",
+            "expression": "MEDIAN(fact_listings[Monthly_Gross_Revenue_INR])",
+            "displayFolder": "Snapshot",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          },
+          {
+            "name": "Base spread",
+            "expression": "MEDIAN(fact_listings[Est_Net_Arbitrage_Profit_INR])",
+            "displayFolder": "Snapshot",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          },
+          {
+            "name": "Base surplus homes",
+            "expression": "COALESCE(COUNTROWS(FILTER(fact_listings, fact_listings[Est_Net_Arbitrage_Profit_INR] > 0)), 0)",
+            "displayFolder": "Snapshot",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Median opportunity score",
+            "expression": "MEDIAN(fact_listings[Arbitrage_Opportunity_Score])",
+            "displayFolder": "Snapshot",
+            "formatString": "0.0"
+          },
+          {
+            "name": "BHK matches",
+            "expression": "COALESCE(COUNTROWS(FILTER(fact_listings, fact_listings[Rent_Match] = \"Locality + BHK\")), 0)",
+            "displayFolder": "Reliability",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Fallback homes",
+            "expression": "COALESCE(COUNTROWS(FILTER(fact_listings, fact_listings[Rent_Match] = \"Locality only\")), 0)",
+            "displayFolder": "Reliability",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Clear homes",
+            "expression": "COALESCE(COUNTROWS(FILTER(fact_listings, fact_listings[Review_Required] = FALSE())), 0)",
+            "displayFolder": "Reliability",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Revenue flags",
+            "expression": "COALESCE(COUNTROWS(FILTER(fact_listings, fact_listings[Revenue_Check] = \"Reconcile\")), 0)",
+            "displayFolder": "Reliability",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Stress spread",
+            "expression": "MEDIANX(FILTER(fact_listings, NOT ISBLANK(fact_listings[Monthly_Rent_INR])), fact_listings[Est_Net_Arbitrage_Profit_INR] - 0.2 * fact_listings[Monthly_Rent_INR])",
+            "displayFolder": "Reliability",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          },
+          {
+            "name": "Coverage",
+            "expression": "IF(HASONEVALUE(dim_locality[Locality]) && [Matched homes] > 0, SWITCH(TRUE(), [Homes] < 5, \"Low\", [Homes] < 10, \"Medium\", \"High\"))",
+            "displayFolder": "Reliability"
+          },
+          {
+            "name": "Screen decision",
+            "expression": "IF(HASONEVALUE(dim_locality[Locality]), SWITCH(TRUE(), [Matched homes] = 0, \"No benchmark\", [Homes] < 5, \"Thin sample\", [BHK matches] < 5, \"Few BHK matches\", [Clear homes] < 3, \"Too many review flags\", [Stress spread] <= 0, \"No stressed surplus\", \"Pass\"), \"Choose one locality\")",
+            "displayFolder": "Reliability"
+          },
+          {
+            "name": "Lease input",
+            "expression": "SELECTEDVALUE('Lease INR'[Lease INR], 0)",
+            "displayFolder": "Scenario",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          },
+          {
+            "name": "Occupancy input",
+            "expression": "SELECTEDVALUE('Occupancy pp'[Occupancy pp], 0)",
+            "displayFolder": "Scenario",
+            "formatString": "0"
+          },
+          {
+            "name": "Rate input",
+            "expression": "SELECTEDVALUE('ADR change pct'[ADR change pct], 0)",
+            "displayFolder": "Scenario",
+            "formatString": "0"
+          },
+          {
+            "name": "Scenario spread",
+            "expression": "IF([Lease input] = 0 && [Occupancy input] = 0 && [Rate input] = 0, [Base spread],\nVAR _lease = [Lease input]\nVAR _shift = [Occupancy input] / 100\nVAR _factor = 1 + [Rate input] / 100\nRETURN\nMEDIANX(\n    FILTER(fact_listings, NOT ISBLANK(fact_listings[Monthly_Rent_INR])),\n    VAR _rent = IF(_lease > 0, _lease, fact_listings[Monthly_Rent_INR])\n    VAR _occ = MAX(0, MIN(1, DIVIDE(fact_listings[Reserved_Nights], fact_listings[Sellable_Nights]) + _shift))\n    VAR _capacity = DIVIDE(fact_listings[Monthly_Gross_Revenue_INR] * fact_listings[Sellable_Nights], fact_listings[Reserved_Nights]) * _factor\n    VAR _gross = _capacity * _occ\n    VAR _net = _gross * 0.79 - _rent\n    RETURN _net\n)\n)",
+            "displayFolder": "Scenario",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          },
+          {
+            "name": "Scenario gross",
+            "expression": "VAR _lease = [Lease input]\nVAR _shift = [Occupancy input] / 100\nVAR _factor = 1 + [Rate input] / 100\nRETURN\nMEDIANX(\n    FILTER(fact_listings, NOT ISBLANK(fact_listings[Monthly_Rent_INR])),\n    VAR _rent = IF(_lease > 0, _lease, fact_listings[Monthly_Rent_INR])\n    VAR _occ = MAX(0, MIN(1, DIVIDE(fact_listings[Reserved_Nights], fact_listings[Sellable_Nights]) + _shift))\n    VAR _capacity = DIVIDE(fact_listings[Monthly_Gross_Revenue_INR] * fact_listings[Sellable_Nights], fact_listings[Reserved_Nights]) * _factor\n    VAR _gross = _capacity * _occ\n    VAR _net = _gross * 0.79 - _rent\n    RETURN _gross\n)",
+            "displayFolder": "Scenario",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          },
+          {
+            "name": "Scenario occupancy",
+            "expression": "VAR _lease = [Lease input]\nVAR _shift = [Occupancy input] / 100\nVAR _factor = 1 + [Rate input] / 100\nRETURN\nMEDIANX(\n    FILTER(fact_listings, NOT ISBLANK(fact_listings[Monthly_Rent_INR])),\n    VAR _rent = IF(_lease > 0, _lease, fact_listings[Monthly_Rent_INR])\n    VAR _occ = MAX(0, MIN(1, DIVIDE(fact_listings[Reserved_Nights], fact_listings[Sellable_Nights]) + _shift))\n    VAR _capacity = DIVIDE(fact_listings[Monthly_Gross_Revenue_INR] * fact_listings[Sellable_Nights], fact_listings[Reserved_Nights]) * _factor\n    VAR _gross = _capacity * _occ\n    VAR _net = _gross * 0.79 - _rent\n    RETURN _occ\n)",
+            "displayFolder": "Scenario",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Scenario break even",
+            "expression": "VAR _lease = [Lease input]\nVAR _shift = [Occupancy input] / 100\nVAR _factor = 1 + [Rate input] / 100\nRETURN\nMEDIANX(\n    FILTER(fact_listings, NOT ISBLANK(fact_listings[Monthly_Rent_INR])),\n    VAR _rent = IF(_lease > 0, _lease, fact_listings[Monthly_Rent_INR])\n    VAR _occ = MAX(0, MIN(1, DIVIDE(fact_listings[Reserved_Nights], fact_listings[Sellable_Nights]) + _shift))\n    VAR _capacity = DIVIDE(fact_listings[Monthly_Gross_Revenue_INR] * fact_listings[Sellable_Nights], fact_listings[Reserved_Nights]) * _factor\n    VAR _gross = _capacity * _occ\n    VAR _net = _gross * 0.79 - _rent\n    RETURN DIVIDE(_rent, _capacity * 0.79)\n)",
+            "displayFolder": "Scenario",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Scenario surplus homes",
+            "expression": "VAR _lease = [Lease input]\nVAR _shift = [Occupancy input] / 100\nVAR _factor = 1 + [Rate input] / 100\nRETURN\nSUMX(\n    FILTER(fact_listings, NOT ISBLANK(fact_listings[Monthly_Rent_INR])),\n    VAR _rent = IF(_lease > 0, _lease, fact_listings[Monthly_Rent_INR])\n    VAR _occ = MAX(0, MIN(1, DIVIDE(fact_listings[Reserved_Nights], fact_listings[Sellable_Nights]) + _shift))\n    VAR _capacity = DIVIDE(fact_listings[Monthly_Gross_Revenue_INR] * fact_listings[Sellable_Nights], fact_listings[Reserved_Nights]) * _factor\n    VAR _gross = _capacity * _occ\n    VAR _net = _gross * 0.79 - _rent\n    RETURN IF(_net > 0, 1, 0)\n)",
+            "displayFolder": "Scenario",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Scenario change",
+            "expression": "VAR _amount = [Scenario spread] - [Base spread]\nRETURN IF(ISBLANK(_amount), BLANK(), IF(ABS(_amount) < 0.005, 0, ROUND(_amount, 2)))",
+            "displayFolder": "Scenario",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          },
+          {
+            "name": "Dynamic Radar Title",
+            "expression": "\"Market radar  ·  \" & SELECTEDVALUE(dim_locality[Locality], \"Hyderabad\")",
+            "displayFolder": "Market radar"
+          },
+          {
+            "name": "Active Listings",
+            "expression": "[Matched homes]",
+            "displayFolder": "Market radar",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Base avg ADR",
+            "expression": "AVERAGEX(FILTER(fact_listings, NOT ISBLANK(fact_listings[Monthly_Rent_INR])), fact_listings[ADR_INR])",
+            "displayFolder": "Market radar",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          },
+          {
+            "name": "Avg ADR",
+            "expression": "[Base avg ADR] * (1 + [Rate input] / 100)",
+            "displayFolder": "Market radar",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          },
+          {
+            "name": "ADR variance",
+            "expression": "VAR _amount = [Avg ADR] - [Base avg ADR]\nRETURN IF(ISBLANK(_amount), BLANK(), IF(ABS(_amount) < 0.005, 0, ROUND(_amount, 2)))",
+            "displayFolder": "Market radar",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          },
+          {
+            "name": "Base est occupancy",
+            "expression": "AVERAGEX(FILTER(fact_listings, NOT ISBLANK(fact_listings[Monthly_Rent_INR])), DIVIDE(fact_listings[Reserved_Nights],fact_listings[Sellable_Nights]))",
+            "displayFolder": "Market radar",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Est occupancy",
+            "expression": "VAR shiftPP = [Occupancy input] / 100\n    RETURN AVERAGEX(FILTER(fact_listings, NOT ISBLANK(fact_listings[Monthly_Rent_INR])),\n        MIN(1, MAX(0, DIVIDE(fact_listings[Reserved_Nights],fact_listings[Sellable_Nights]) + shiftPP)))",
+            "displayFolder": "Market radar",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Occupancy variance pp",
+            "expression": "100 * ([Est occupancy] - [Base est occupancy])",
+            "displayFolder": "Market radar"
+          },
+          {
+            "name": "Stressed monthly revenue",
+            "expression": "[Scenario gross]",
+            "displayFolder": "Market radar",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          },
+          {
+            "name": "Gross variance",
+            "expression": "VAR _amount = [Stressed monthly revenue] - MEDIANX(FILTER(fact_listings, NOT ISBLANK(fact_listings[Monthly_Rent_INR])), fact_listings[Monthly_Gross_Revenue_INR])\nRETURN IF(ISBLANK(_amount), BLANK(), IF(ABS(_amount) < 0.005, 0, ROUND(_amount, 2)))",
+            "displayFolder": "Market radar",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          },
+          {
+            "name": "Area sample",
+            "expression": "MAXX(fact_listings, RELATED(dim_locality[ADR_Sample_N]))",
+            "displayFolder": "Market radar",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Sample flag",
+            "expression": "VAR n = [Area sample]\n    RETURN IF(n > 0, FORMAT(n,\"0\") & IF(n < 20,\" low\",\" adequate\"))",
+            "displayFolder": "Market radar"
+          },
+          {
+            "name": "Confidence Weighted Score",
+            "expression": "MEDIANX(FILTER(fact_listings, NOT ISBLANK(fact_listings[Monthly_Rent_INR])),\n        fact_listings[Arbitrage_Opportunity_Score] * MIN(1, RELATED(dim_locality[ADR_Sample_N]) / 20))",
+            "displayFolder": "Market radar",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Bubble colour",
+            "expression": "VAR s = [Confidence Weighted Score]\n    RETURN SWITCH(TRUE(), ISBLANK(s), BLANK(), s >= 15, \"#A78BFA\", s >= 5, \"#38BDF8\", \"#64748B\")",
+            "displayFolder": "Market radar"
+          },
+          {
+            "name": "Supply",
+            "expression": "MAX(dim_locality[Competition_Density])",
+            "displayFolder": "Market radar",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Unit expenses",
+            "expression": "IF(HASONEVALUE(fact_listings[Listing_ID]), [Stressed monthly revenue] * 0.21)",
+            "displayFolder": "Market radar",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          },
+          {
+            "name": "Unit rent",
+            "expression": "IF(HASONEVALUE(fact_listings[Listing_ID]), IF([Lease input] > 0, [Lease input], MAX(fact_listings[Monthly_Rent_INR])))",
+            "displayFolder": "Market radar",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          },
+          {
+            "name": "Profit colour",
+            "expression": "SWITCH(TRUE(),[Scenario spread] >= 0.005,\"#A3E635\",[Scenario spread] <= -0.005,\"#FB7185\",\"#E5E7EB\")",
+            "displayFolder": "Market radar"
+          },
+          {
+            "name": "Risk colour",
+            "expression": "IF([Area sample] < 20,\"#FACC15\",\"#E5E7EB\")",
+            "displayFolder": "Market radar"
+          },
+          {
+            "name": "Lease label",
+            "expression": "IF([Lease input] = 0, \"Area benchmark\", FORMAT([Lease input],\"₹#,0\"))",
+            "displayFolder": "Market radar"
+          },
+          {
+            "name": "Selection summary",
+            "expression": "FORMAT([Active Listings],\"0\") & \" matched    /    \" & FORMAT([Scenario surplus homes],\"0\") & \" positive    •    Lease  \" & [Lease label] & \"     Occupancy  \" & FORMAT([Occupancy input],\"+0;-0;0\") & \" pp     ADR  \" & FORMAT([Rate input],\"+0;-0;0\") & \"%\"",
+            "displayFolder": "Market radar"
+          },
+          {
+            "name": "Area longitude",
+            "expression": "IF([Active Listings] > 0, MAX(dim_locality[lon]))",
+            "displayFolder": "Market radar",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Area latitude",
+            "expression": "IF([Active Listings] > 0, MAX(dim_locality[lat]))",
+            "displayFolder": "Market radar",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Peer supply",
+            "expression": "IF([Area sample] >= 3, [Supply])",
+            "displayFolder": "Market radar",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Peer yield",
+            "expression": "IF([Area sample] >= 3, [Median RevPAN])",
+            "displayFolder": "Market radar",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          },
+          {
+            "name": "Supply median",
+            "expression": "VAR _set = FILTER(ALLSELECTED(dim_locality[Locality]), [Area sample] >= 3) RETURN IF(COUNTROWS(_set)>1, MEDIANX(_set,[Supply]))",
+            "displayFolder": "Market radar",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Yield median",
+            "expression": "VAR _set = FILTER(ALLSELECTED(dim_locality[Locality]), [Area sample] >= 3) RETURN IF(COUNTROWS(_set)>1, MEDIANX(_set,[Median RevPAN]))",
+            "displayFolder": "Market radar",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Quadrant colour",
+            "expression": "IF(NOT ISBLANK([Supply median]) && [Peer supply] < [Supply median] && [Peer yield] > [Yield median], \"#A78BFA\",\"#38BDF8\")",
+            "displayFolder": "Market radar"
+          },
+          {
+            "name": "Unit identity",
+            "expression": "SELECTEDVALUE(fact_listings[Listing_ID], \"Select a home\") & \"    /    \" & SELECTEDVALUE(fact_listings[Property_Type], \"\")",
+            "displayFolder": "Market radar"
+          },
+          {
+            "name": "Unit assurance",
+            "expression": "\"Area n = \" & [Sample flag] & \"     /     \" & SELECTEDVALUE(fact_listings[Rent_Match], \"\") & \"     /     \" & SELECTEDVALUE(fact_listings[Revenue_Check], \"\")",
+            "displayFolder": "Market radar"
+          },
+          {
+            "name": "Audit status",
+            "expression": "IF(SELECTEDVALUE(fact_listings[Review_Required]), \"Review\", \"Clear\")",
+            "displayFolder": "Market radar"
+          },
+          {
+            "name": "Home count note",
+            "expression": "IF([Active Listings] > 0, \"Matched • fixed under stress\")",
+            "displayFolder": "Market radar"
+          },
+          {
+            "name": "Rate note",
+            "expression": "IF([Active Listings] > 0, FORMAT([ADR variance],\"+₹#,0.00;-₹#,0.00;₹0.00\") & \" vs base\")",
+            "displayFolder": "Market radar"
+          },
+          {
+            "name": "Gross note",
+            "expression": "IF([Active Listings] > 0, FORMAT([Gross variance],\"+₹#,0.00;-₹#,0.00;₹0.00\") & \" vs base\")",
+            "displayFolder": "Market radar"
+          },
+          {
+            "name": "Profit note",
+            "expression": "IF([Active Listings] > 0, FORMAT([Scenario change],\"+₹#,0.00;-₹#,0.00;₹0.00\") & \" vs base\")",
+            "displayFolder": "Market radar"
+          },
+          {
+            "name": "Occupancy note",
+            "expression": "IF([Active Listings]>0,FORMAT(ROUND([Occupancy variance pp],1),\"+0.0;-0.0;0.0\") & \" pp vs base\")",
+            "displayFolder": "Market radar"
+          },
+          {
+            "name": "Rate ink",
+            "expression": "SWITCH(TRUE(), [ADR variance] >= 0.005, \"#A3E635\", [ADR variance] <= -0.005, \"#FB7185\", \"#9CA3AF\")",
+            "displayFolder": "Display colours"
+          },
+          {
+            "name": "Rate tint",
+            "expression": "SWITCH(TRUE(), [ADR variance] >= 0.005, \"#21331C\", [ADR variance] <= -0.005, \"#391E2A\", \"#1C2028\")",
+            "displayFolder": "Display colours"
+          },
+          {
+            "name": "Gross ink",
+            "expression": "SWITCH(TRUE(), [Gross variance] >= 0.005, \"#A3E635\", [Gross variance] <= -0.005, \"#FB7185\", \"#9CA3AF\")",
+            "displayFolder": "Display colours"
+          },
+          {
+            "name": "Gross tint",
+            "expression": "SWITCH(TRUE(), [Gross variance] >= 0.005, \"#21331C\", [Gross variance] <= -0.005, \"#391E2A\", \"#1C2028\")",
+            "displayFolder": "Display colours"
+          },
+          {
+            "name": "Occupancy ink",
+            "expression": "SWITCH(TRUE(), [Occupancy variance pp] >= 0.005, \"#A3E635\", [Occupancy variance pp] <= -0.005, \"#FB7185\", \"#9CA3AF\")",
+            "displayFolder": "Display colours"
+          },
+          {
+            "name": "Occupancy tint",
+            "expression": "SWITCH(TRUE(), [Occupancy variance pp] >= 0.005, \"#21331C\", [Occupancy variance pp] <= -0.005, \"#391E2A\", \"#1C2028\")",
+            "displayFolder": "Display colours"
+          },
+          {
+            "name": "Profit ink",
+            "expression": "SWITCH(TRUE(), [Scenario change] >= 0.005, \"#A3E635\", [Scenario change] <= -0.005, \"#FB7185\", \"#9CA3AF\")",
+            "displayFolder": "Display colours"
+          },
+          {
+            "name": "Profit tint",
+            "expression": "SWITCH(TRUE(), [Scenario change] >= 0.005, \"#21331C\", [Scenario change] <= -0.005, \"#391E2A\", \"#1C2028\")",
+            "displayFolder": "Display colours"
+          },
+          {
+            "name": "Spread ink",
+            "expression": "SWITCH(TRUE(), [Scenario spread] >= 0.005, \"#A3E635\", [Scenario spread] <= -0.005, \"#FB7185\", \"#9CA3AF\")",
+            "displayFolder": "Display colours"
+          },
+          {
+            "name": "Spread tint",
+            "expression": "SWITCH(TRUE(), [Scenario spread] >= 0.005, \"#21331C\", [Scenario spread] <= -0.005, \"#391E2A\", \"#1C2028\")",
+            "displayFolder": "Display colours"
+          },
+          {
+            "name": "Sample tint",
+            "expression": "IF([Area sample] < 20, \"#382F16\", \"#1C2028\")",
+            "displayFolder": "Display colours"
+          }
+        ]
+      },
+      {
+        "name": "fact_seasonality",
+        "columns": [
+          {
+            "name": "Locality_ID",
+            "dataType": "int64",
+            "sourceColumn": "[Locality_ID]",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "MonthKey",
+            "type": "calculatedTableColumn",
+            "sourceColumn": "[MonthKey]",
+            "dataType": "int64",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Listings_N",
+            "dataType": "int64",
+            "sourceColumn": "[Listings_N]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Reserved_Nights",
+            "dataType": "int64",
+            "sourceColumn": "[Reserved_Nights]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Calendar_Nights",
+            "dataType": "int64",
+            "sourceColumn": "[Calendar_Nights]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Revenue_INR",
+            "dataType": "int64",
+            "sourceColumn": "[Revenue_INR]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_seasonality",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "DATATABLE(",
+                "    \"Locality_ID\", INTEGER,",
+                "    \"MonthKey\", INTEGER,",
+                "    \"Listings_N\", INTEGER,",
+                "    \"Reserved_Nights\", INTEGER,",
+                "    \"Calendar_Nights\", INTEGER,",
+                "    \"Revenue_INR\", INTEGER,",
+                "  {",
+                "    {1, 202512, 8, 119, 248, 367843},",
+                "    {1, 202601, 8, 103, 248, 317435},",
+                "    {1, 202602, 8, 95, 224, 292231},",
+                "    {1, 202603, 8, 87, 248, 267027},",
+                "    {1, 202604, 8, 63, 240, 191415},",
+                "    {1, 202605, 8, 79, 248, 241823},",
+                "    {1, 202606, 8, 95, 240, 292231},",
+                "    {1, 202607, 8, 103, 248, 317435},",
+                "    {1, 202608, 8, 87, 248, 267027},",
+                "    {1, 202609, 8, 71, 240, 216619},",
+                "    {1, 202610, 8, 95, 248, 292231},",
+                "    {1, 202611, 8, 111, 240, 342639},",
+                "    {2, 202512, 4, 64, 124, 220985},",
+                "    {2, 202601, 4, 56, 124, 193269},",
+                "    {2, 202602, 4, 52, 112, 179411},",
+                "    {2, 202603, 4, 48, 124, 165553},",
+                "    {2, 202604, 4, 36, 120, 123979},",
+                "    {2, 202605, 4, 44, 124, 151695},",
+                "    {2, 202606, 4, 52, 120, 179411},",
+                "    {2, 202607, 4, 56, 124, 193269},",
+                "    {2, 202608, 4, 48, 124, 165553},",
+                "    {2, 202609, 4, 40, 120, 137837},",
+                "    {2, 202610, 4, 52, 124, 179411},",
+                "    {2, 202611, 4, 60, 120, 207127},",
+                "    {3, 202512, 11, 161, 341, 600478},",
+                "    {3, 202601, 11, 139, 341, 518048},",
+                "    {3, 202602, 11, 128, 308, 476833},",
+                "    {3, 202603, 11, 117, 341, 435618},",
+                "    {3, 202604, 11, 84, 330, 311973},",
+                "    {3, 202605, 11, 106, 341, 394403},",
+                "    {3, 202606, 11, 128, 330, 476833},",
+                "    {3, 202607, 11, 139, 341, 518048},",
+                "    {3, 202608, 11, 117, 341, 435618},",
+                "    {3, 202609, 11, 95, 330, 353188},",
+                "    {3, 202610, 11, 128, 341, 476833},",
+                "    {3, 202611, 11, 150, 330, 559263},",
+                "    {4, 202512, 6, 97, 186, 379727},",
+                "    {4, 202601, 6, 85, 186, 331637},",
+                "    {4, 202602, 6, 79, 168, 307592},",
+                "    {4, 202603, 6, 73, 186, 283547},",
+                "    {4, 202604, 6, 55, 180, 211412},",
+                "    {4, 202605, 6, 67, 186, 259502},",
+                "    {4, 202606, 6, 79, 180, 307592},",
+                "    {4, 202607, 6, 85, 186, 331637},",
+                "    {4, 202608, 6, 73, 186, 283547},",
+                "    {4, 202609, 6, 61, 180, 235457},",
+                "    {4, 202610, 6, 79, 186, 307592},",
+                "    {4, 202611, 6, 91, 180, 355682},",
+                "    {5, 202512, 5, 79, 155, 339117},",
+                "    {5, 202601, 5, 69, 155, 296557},",
+                "    {5, 202602, 5, 64, 140, 275277},",
+                "    {5, 202603, 5, 59, 155, 253997},",
+                "    {5, 202604, 5, 44, 150, 190157},",
+                "    {5, 202605, 5, 54, 155, 232717},",
+                "    {5, 202606, 5, 64, 150, 275277},",
+                "    {5, 202607, 5, 69, 155, 296557},",
+                "    {5, 202608, 5, 59, 155, 253997},",
+                "    {5, 202609, 5, 49, 150, 211437},",
+                "    {5, 202610, 5, 64, 155, 275277},",
+                "    {5, 202611, 5, 74, 150, 317837}",
+                "  }",
+                ")"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Booked ADR",
+            "expression": "DIVIDE(SUM(fact_seasonality[Revenue_INR]), SUM(fact_seasonality[Reserved_Nights]))",
+            "displayFolder": "Calendar",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          },
+          {
+            "name": "Gross per home month",
+            "expression": "DIVIDE(SUM(fact_seasonality[Revenue_INR]), SUM(fact_seasonality[Listings_N]))",
+            "displayFolder": "Calendar",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          },
+          {
+            "name": "Revenue per calendar night",
+            "expression": "DIVIDE(SUM(fact_seasonality[Revenue_INR]), SUM(fact_seasonality[Calendar_Nights]))",
+            "displayFolder": "Calendar",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          },
+          {
+            "name": "Calendar occupancy",
+            "expression": "DIVIDE(SUM(fact_seasonality[Reserved_Nights]), SUM(fact_seasonality[Calendar_Nights]))",
+            "displayFolder": "Calendar",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Calendar extremes",
+            "expression": "VAR _current = [Calendar occupancy]\nVAR _scope = ALLSELECTED(dim_month)\nRETURN IF(NOT ISBLANK(_current) && (_current = MAXX(_scope, [Calendar occupancy]) || _current = MINX(_scope, [Calendar occupancy])), _current)",
+            "displayFolder": "Market radar",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Monthly headline",
+            "expression": "VAR _observed =\n    FILTER(\n        ADDCOLUMNS(VALUES(dim_month[MonthKey]), \"@pct\", [Calendar occupancy], \"@label\", CALCULATE(SELECTEDVALUE(dim_month[Month]))),\n        NOT ISBLANK([@pct])\n    )\nVAR _peak = TOPN(1, _observed, [@pct], DESC, dim_month[MonthKey], ASC)\nVAR _low = TOPN(1, _observed, [@pct], ASC, dim_month[MonthKey], ASC)\nRETURN IF(\n    ISEMPTY(_observed),\n    \"No calendar observations for this selection\",\n    \"Calendar occupancy    /    Peak   \" & CONCATENATEX(_peak, [@label] & \"   \" & FORMAT([@pct], \"0.0%\")) &\n    \"     •     Low   \" & CONCATENATEX(_low, [@label] & \"   \" & FORMAT([@pct], \"0.0%\"))\n)",
+            "displayFolder": "Market radar"
+          }
+        ]
+      },
+      {
+        "name": "dim_month",
+        "columns": [
+          {
+            "name": "MonthKey",
+            "type": "calculatedTableColumn",
+            "sourceColumn": "[MonthKey]",
+            "dataType": "int64",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month",
+            "type": "calculatedTableColumn",
+            "sourceColumn": "[Month]",
+            "dataType": "string",
+            "isHidden": false,
+            "summarizeBy": "none",
+            "sortByColumn": "MonthKey"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_month",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "DATATABLE(",
+                "    \"MonthKey\", INTEGER,",
+                "    \"Month\", STRING,",
+                "  {",
+                "    {202512, \"Dec 2025\"},",
+                "    {202601, \"Jan 2026\"},",
+                "    {202602, \"Feb 2026\"},",
+                "    {202603, \"Mar 2026\"},",
+                "    {202604, \"Apr 2026\"},",
+                "    {202605, \"May 2026\"},",
+                "    {202606, \"Jun 2026\"},",
+                "    {202607, \"Jul 2026\"},",
+                "    {202608, \"Aug 2026\"},",
+                "    {202609, \"Sep 2026\"},",
+                "    {202610, \"Oct 2026\"},",
+                "    {202611, \"Nov 2026\"}",
+                "  }",
+                ")"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Lease INR",
+        "columns": [
+          {
+            "name": "Lease INR",
+            "dataType": "int64",
+            "sourceColumn": "[Value]",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "extendedProperties": [
+              {
+                "type": "json",
+                "name": "ParameterMetadata",
+                "value": {
+                  "version": 0
+                }
+              }
+            ],
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Lease INR",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "GENERATESERIES(0, 150000, 500)"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Occupancy pp",
+        "columns": [
+          {
+            "name": "Occupancy pp",
+            "dataType": "int64",
+            "sourceColumn": "[Value]",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "extendedProperties": [
+              {
+                "type": "json",
+                "name": "ParameterMetadata",
+                "value": {
+                  "version": 0
+                }
+              }
+            ],
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Occupancy pp",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "GENERATESERIES(-50, 50, 1)"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "ADR change pct",
+        "columns": [
+          {
+            "name": "ADR change pct",
+            "dataType": "int64",
+            "sourceColumn": "[Value]",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "extendedProperties": [
+              {
+                "type": "json",
+                "name": "ParameterMetadata",
+                "value": {
+                  "version": 0
+                }
+              }
+            ],
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ADR change pct",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "GENERATESERIES(-50, 50, 1)"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "RoomMix",
+        "columns": [
+          {
+            "name": "Locality_ID",
+            "dataType": "int64",
+            "sourceColumn": "[Locality_ID]",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Room",
+            "dataType": "string",
+            "sourceColumn": "[Room]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Host",
+            "dataType": "string",
+            "sourceColumn": "[Host]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Gross",
+            "dataType": "double",
+            "sourceColumn": "[Gross]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "ADR",
+            "dataType": "double",
+            "sourceColumn": "[ADR]",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "RoomMix",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "DATATABLE(",
+                "    \"Locality_ID\", INTEGER,",
+                "    \"Room\", STRING,",
+                "    \"Host\", STRING,",
+                "    \"Gross\", DOUBLE,",
+                "    \"ADR\", DOUBLE,",
+                "  {",
+                "    {1, \"Entire Home\", \"Superhost\", 17766.666667, 2050},",
+                "    {1, \"Entire Home\", \"Other host\", 38171.0, 2793},",
+                "    {1, \"Entire Home\", \"Superhost\", 20037.333333, 3536},",
+                "    {1, \"Entire Home\", \"Other host\", 45642.666667, 4279},",
+                "    {1, \"Entire Home\", \"Superhost\", 41078.0, 2622},",
+                "    {1, \"Entire Home\", \"Other host\", 25798.333333, 3365},",
+                "    {1, \"Entire Home\", \"Superhost\", 52034.666667, 4108},",
+                "    {1, \"Entire Home\", \"Other host\", 43301.0, 2451},",
+                "    {1, \"Private Room\", \"Superhost\", 9400, 1280},",
+                "    {1, \"Private Room\", \"Other host\", 10600, 1290},",
+                "    {2, \"Entire Home\", \"Superhost\", 27416.666667, 2350},",
+                "    {2, \"Entire Home\", \"Other host\", 51550.0, 3093},",
+                "    {2, \"Entire Home\", \"Superhost\", 33245.333333, 3836},",
+                "    {2, \"Entire Home\", \"Other host\", 62579.666667, 4579},",
+                "    {2, \"Private Room\", \"Superhost\", 9800, 1360},",
+                "    {2, \"Private Room\", \"Other host\", 11000, 1370},",
+                "    {3, \"Entire Home\", \"Superhost\", 38866.666667, 2650},",
+                "    {3, \"Entire Home\", \"Other host\", 22620.0, 3393},",
+                "    {3, \"Entire Home\", \"Superhost\", 48253.333333, 4136},",
+                "    {3, \"Entire Home\", \"Other host\", 81316.666667, 4879},",
+                "    {3, \"Entire Home\", \"Superhost\", 27924.0, 3222},",
+                "    {3, \"Entire Home\", \"Other host\", 54188.333333, 3965},",
+                "    {3, \"Entire Home\", \"Superhost\", 26678.666667, 4708},",
+                "    {3, \"Entire Home\", \"Other host\", 32544.0, 3051},",
+                "    {3, \"Entire Home\", \"Superhost\", 59439.333333, 3794},",
+                "    {3, \"Entire Home\", \"Other host\", 34783.666667, 4537},",
+                "    {3, \"Entire Home\", \"Superhost\", 36480.0, 2880},",
+                "    {3, \"Private Room\", \"Superhost\", 10200, 1440},",
+                "    {3, \"Private Room\", \"Other host\", 11400, 1450},",
+                "    {4, \"Entire Home\", \"Superhost\", 52116.666667, 2950},",
+                "    {4, \"Entire Home\", \"Other host\", 35699.0, 3693},",
+                "    {4, \"Entire Home\", \"Superhost\", 65061.333333, 4436},",
+                "    {4, \"Entire Home\", \"Other host\", 34526.666667, 5179},",
+                "    {4, \"Entire Home\", \"Superhost\", 41090.0, 3522},",
+                "    {4, \"Entire Home\", \"Other host\", 71083.333333, 4265},",
+                "    {4, \"Private Room\", \"Superhost\", 10600, 1520},",
+                "    {4, \"Private Room\", \"Other host\", 11800, 1530},",
+                "    {5, \"Entire Home\", \"Superhost\", 24916.666667, 3250},",
+                "    {5, \"Entire Home\", \"Other host\", 50578.0, 3993},",
+                "    {5, \"Entire Home\", \"Superhost\", 83669.333333, 4736},",
+                "    {5, \"Entire Home\", \"Other host\", 52963.666667, 5479},",
+                "    {5, \"Entire Home\", \"Superhost\", 56056.0, 3822},",
+                "    {5, \"Private Room\", \"Superhost\", 11000, 1600},",
+                "    {5, \"Private Room\", \"Other host\", 12200, 1610}",
+                "  }",
+                ")"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Hosts sample",
+            "expression": "COUNTROWS(RoomMix)",
+            "displayFolder": "Market radar",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Room ADR",
+            "expression": "MEDIAN(RoomMix[ADR])",
+            "displayFolder": "Market radar",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          },
+          {
+            "name": "Room gross",
+            "expression": "MEDIAN(RoomMix[Gross])",
+            "displayFolder": "Market radar",
+            "formatString": "₹#,0.00;-₹#,0.00;₹0.00"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "d054dd41-62a1-5e9d-a268-fcac7b776309",
+        "fromTable": "fact_listings",
+        "fromColumn": "Locality_ID",
+        "toTable": "dim_locality",
+        "toColumn": "Locality_ID",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "8685dc69-9a96-563a-84d2-b1cb2ff57e40",
+        "fromTable": "fact_seasonality",
+        "fromColumn": "Locality_ID",
+        "toTable": "dim_locality",
+        "toColumn": "Locality_ID",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "e4a8a094-0383-585c-8a9e-6f984cb2fe55",
+        "fromTable": "fact_seasonality",
+        "fromColumn": "MonthKey",
+        "toTable": "dim_month",
+        "toColumn": "MonthKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "59106c83-c9e8-517d-a1de-9449bf43fea6",
+        "fromTable": "RoomMix",
+        "fromColumn": "Locality_ID",
+        "toTable": "dim_locality",
+        "toColumn": "Locality_ID",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ]
+  }
+}

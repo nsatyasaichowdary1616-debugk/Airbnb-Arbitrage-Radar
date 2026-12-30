@@ -1,0 +1,12 @@
+**/.pbi/
+*.pbix
+*.pbit
+**/data/
+**/audit/
+**/output/
+__pycache__/
+.venv/
+.env*
+*.zip
+*.log
+*.tmp
