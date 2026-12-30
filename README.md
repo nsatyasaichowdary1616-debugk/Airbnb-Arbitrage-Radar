@@ -2,7 +2,9 @@
 
 [![Play the 58-second Hyderabad rental case study](docs/radar-cover.jpg)](docs/radar.mp4)
 
-**[Watch the film · 58 seconds](docs/radar.mp4)** · [Open the Power BI project](powerbi/Radar-Demo.pbip)
+**[Watch the film · 58 seconds](docs/radar.mp4)** · **[Download the Power BI project (ZIP)](https://github.com/nsatyasaichowdary1616-debugk/Airbnb-Arbitrage-Radar/archive/refs/heads/main.zip)** · [Browse report files](powerbi/)
+
+The interactive demo uses 34 fictional homes. Extract the ZIP, then open `powerbi/Radar-Demo.pbip` in Power BI Desktop for Windows.
 
 <details>
 <summary>Film transcript and data notes</summary>
@@ -22,7 +24,7 @@ The film uses AI-generated location scenes and animated reconstructions of the r
 
 **Could a small increase in rent erase the return on a short-term rental?** Across 60 homes with comparable asking rents, the median monthly operating surplus fell from **₹1,028 to −₹330** when I raised each rent benchmark by 10%.
 
-[Power BI demo](powerbi/Radar-Demo.pbip) · [Analysis code](analysis/) · [Method and reproduction](docs/method.md) · [Calendar check](powerbi/Check-calendar.dax)
+[Power BI files](powerbi/) · [Analysis code](analysis/) · [Method and reproduction](docs/method.md) · [Calendar check](powerbi/Check-calendar.dax)
 
 ![Median monthly operating spread at four rent assumptions, starting at ₹1,028 and declining to a loss of ₹2,818 at 30% higher rent](docs/sensitivity.png)
 
@@ -45,7 +47,7 @@ The [sensitivity sweep](analysis/sensitivity.py) tested 301 assumptions. The med
 
 ## Try the report in 60 seconds
 
-Download the repository ZIP and extract it fully. In Windows Power BI Desktop, open **powerbi/Radar-Demo.pbip** and choose **Home → Refresh** if prompted. Keep the adjacent folders together. No credentials or Python are needed for the report.
+[Download the repository ZIP](https://github.com/nsatyasaichowdary1616-debugk/Airbnb-Arbitrage-Radar/archive/refs/heads/main.zip) and extract it fully. In Windows Power BI Desktop, open **powerbi/Radar-Demo.pbip** and choose **Home → Refresh** if prompted. Keep the adjacent folders together. No credentials or Python are needed for the report.
 
 1. **Market Radar** — With filters clear, check 34 fictional homes. Choose Kondapur. Set lease to ₹20,000, occupancy to −5 percentage points and ADR to +10%. Compare the new monthly spread with the baseline.
 2. **Pricing & Seasonality** — Clear the locality filter. Compare booked rates with calendar occupancy. The room comparison includes private rooms outside the lease analysis.
